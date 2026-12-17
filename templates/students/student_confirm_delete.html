@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Student | Student Record Management{% endblock %}
+
+{% block content %}
+    <div class="card border-danger shadow-sm">
+        <div class="card-body p-4">
+            <h1 class="h2 text-danger">Delete Student</h1>
+            <p>
+                Are you sure you want to delete
+                <strong>{{ student.student_name }}</strong>
+                (roll number {{ student.roll_number }})?
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Delete Student</button>
+                <a class="btn btn-outline-secondary" href="{% url 'student_list' %}">Cancel</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

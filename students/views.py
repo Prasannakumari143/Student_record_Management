@@ -18,7 +18,7 @@ def student_list(request):
 
     return render(
         request,
-        "students/student_list.html",
+        "student_list.html",
         {
             "students": students,
             "query": query,
@@ -41,8 +41,8 @@ def add_student(request):
 
     return render(
         request,
-        "students/student_form.html",
-        {"form": form, "title": "Add Student"},
+        "add_student.html",
+        {"form": form},
     )
 
 
@@ -61,8 +61,8 @@ def edit_student(request, student_id):
 
     return render(
         request,
-        "students/student_form.html",
-        {"form": form, "student": student, "title": "Update Student"},
+        "edit_student.html",
+        {"form": form},
     )
 
 

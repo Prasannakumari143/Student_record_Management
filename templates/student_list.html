@@ -38,7 +38,7 @@
             <thead class="table-light">
                 <tr>
                     <th scope="col">Roll Number</th>
-                    <th scope="col">Student Name</th>
+                    <th scope="col">Name</th>
                     <th scope="col">Age</th>
                     <th scope="col">Gender</th>
                     <th scope="col">Department</th>
@@ -61,14 +61,17 @@
                         <td>{{ student.marks }}</td>
                         <td class="text-nowrap">
                             <a class="btn btn-sm btn-outline-primary" href="{% url 'edit_student' student.id %}">Edit</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_student' student.id %}">Delete</a>
+                            <form class="d-inline" method="post" action="{% url 'delete_student' student.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                            </form>
                         </td>
                     </tr>
                 {% empty %}
                     <tr>
                         <td class="text-center text-secondary py-4" colspan="9">
                             {% if query %}
-                                No students match "{{ query }}".
+                                No students found matching "{{ query }}". Try a different name or roll number.
                             {% else %}
                                 No students have been added yet.
                             {% endif %}
